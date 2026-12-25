@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoryLoki</title>
+  <meta name="description" content="StoryLoki — an AI reading companion for book clubs. Currently between chapters.">
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --text: #2a2622;
+      --muted: #8a8378;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --line: #e8e2d8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171512;
+        --surface: #201d19;
+        --text: #ece7df;
+        --muted: #9a9183;
+        --accent: #2dd4bf;
+        --accent-soft: #134e4a;
+        --line: #35302a;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.65 Georgia, 'Times New Roman', serif;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+    }
+    main {
+      max-width: 34rem;
+      text-align: center;
+    }
+    .mark {
+      display: inline-block;
+      margin-bottom: 1.75rem;
+      animation: settle 1.2s ease-out;
+    }
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: none; }
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.4rem;
+    }
+    h1 .loki { color: var(--accent); }
+    .tagline {
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 2.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card p + p { margin-top: 0.9rem; }
+    .bookmark {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.15rem 0.85rem;
+      font-size: 0.8rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    footer {
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mark" aria-hidden="true">
+      <svg width="64" height="64" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3.3" y="2.2" width="15.4" height="17.6" rx="1" stroke="var(--accent)" stroke-width="1"/>
+        <line x1="11" y1="2.2" x2="11" y2="19.8" stroke="var(--text)" stroke-width="0.38" stroke-linecap="round" opacity="0.30"/>
+        <path d="M11,3.2 C7.92,7.48 14.08,14.52 11,18.8" stroke="var(--text)" stroke-width="0.88" stroke-linecap="round" fill="none"/>
+      </svg>
+    </span>
+
+    <h1>Story<span class="loki">Loki</span></h1>
+    <p class="tagline">An AI reading companion for book clubs</p>
+
+    <div class="card">
+      <span class="bookmark">Between chapters</span>
+      <p>StoryLoki helped book clubs pick their next read, kept chat
+         spoiler-safe while everyone caught up, and knew every club's
+         taste better than it had any right to.</p>
+      <p>The service is resting for now. The bookmark is in —
+         the story isn't over.</p>
+    </div>
+
+    <footer>&copy; 2026 StoryLoki</footer>
+  </main>
+</body>
+</html>
